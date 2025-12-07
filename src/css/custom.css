@@ -1,0 +1,109 @@
+/**
+ * Any CSS included here will be global. The classic template
+ * bundles Infima by default. Infima is a CSS framework designed for
+ * building content-centric websites.
+ */
+
+/* You can override the classic template styles here. */
+
+:root {
+  --ifm-color-primary: #25c2a0;
+  --ifm-color-primary-dark: #21af90;
+  --ifm-color-primary-darker: #1fa588;
+  --ifm-color-primary-darkest: #1a8870;
+  --ifm-color-primary-light: #29d5b0;
+  --ifm-color-primary-lighter: #32d8b4;
+  --ifm-color-primary-lightest: #4fddbf;
+  --ifm-code-font-size: 95%;
+}
+
+.docusaurus-highlight-code-line {
+  background-color: rgba(0, 0, 0, 0.1);
+  display: block;
+  margin: 0 calc(-1 * var(--ifm-pre-padding));
+  padding: 0 var(--ifm-pre-padding);
+}
+
+html[data-theme='dark'] .docusaurus-highlight-code-line {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Custom styles for the Physical AI & Humanoid Robotics book */
+
+/* Add a distinctive header for robotics content */
+.hero--primary {
+  background: linear-gradient(135deg, #1a2a6c, #25c2a0, #b21f1f);
+}
+
+/* Style for code examples related to robotics */
+.ros-code {
+  background-color: #f8f9fa;
+  border-left: 4px solid #25c2a0;
+  padding: 1rem;
+}
+
+/* Special styling for robot diagrams */
+.robot-diagram {
+  text-align: center;
+  margin: 2rem 0;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+/* Custom styling for important robotics concepts */
+.important-concept {
+  background-color: #e3f2fd;
+  border-left: 4px solid #2196f3;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+/* Styling for simulation environment notes */
+.simulation-note {
+  background-color: #fff3e0;
+  border-left: 4px solid #ff9800;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+/* Styling for AI/ML specific content */
+.ai-content {
+  background-color: #f3e5f5;
+  border-left: 4px solid #9c27b0;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+/* Custom table styling for robotics specifications */
+.robo-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.robo-table th,
+.robo-table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.robo-table th {
+  background-color: #f8f9fa;
+  font-weight: bold;
+}
+
+/* Responsive design for code blocks */
+@media (max-width: 768px) {
+  .hero--primary {
+    padding: 1rem 0;
+  }
+
+  .hero__title {
+    font-size: 1.75rem;
+  }
+
+  .hero__subtitle {
+    font-size: 1rem;
+  }
+}

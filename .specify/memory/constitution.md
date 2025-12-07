@@ -1,55 +1,73 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Version change: template → 1.0.0
+List of modified principles:
+- [PRINCIPLE_1_NAME] → Accuracy
+- [PRINCIPLE_2_NAME] → Clarity
+- [PRINCIPLE_3_NAME] → Reproducibility
+- [PRINCIPLE_4_NAME] → Rigor
+- [PRINCIPLE_5_NAME] → Consistency
+- [PRINCIPLE_6_NAME] → Documentation Quality
+Added sections:
+- Constraints and Requirements
+- Success Criteria
+Removed sections: None
+Templates requiring updates:
+- .specify/templates/plan-template.md: ⚠ pending
+- .specify/templates/spec-template.md: ⚠ pending
+- .specify/templates/tasks-template.md: ⚠ pending
+- .specify/templates/commands/sp.constitution.md: ✅ updated
+Follow-up TODOs: None
+-->
+# AI-Native Software Development — Full-Length Technical Book Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Accuracy
+Accuracy through primary source verification (technical docs, standards, academic research). All factual claims MUST be traceable to sources.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Clarity
+Clarity for a professional software audience (developers, CS students, AI engineers). Writing clarity: Flesch-Kincaid Grade 9–12.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Reproducibility
+All examples MUST run or compile as written. Technical correctness: all code examples MUST be tested and valid.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Rigor
+Peer-reviewed and authoritative sources preferred. Source types: minimum 40% peer-reviewed academic references. Plagiarism tolerance: 0%.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Consistency
+Tone, terminology, structure maintained across all chapters. Citation format: APA style at the end of each chapter.
 
-### [PRINCIPLE_6_NAME]
+### Documentation Quality
+Documentation quality matching industry-standard technical books. File format: Markdown chapters compatible with Docusaurus. Deployment-ready: Book MUST build cleanly and deploy on GitHub Pages.
 
+## Constraints and Requirements
 
-[PRINCIPLE__DESCRIPTION]
+*   Book length: 30,000–50,000 words
+*   Number of chapters: 10–20
+*   Minimum 25 credible sources across the full book
+*   All images stored under /static/img/book/
+*   Code blocks MUST include language identifiers
+*   MUST use:
+    *   Spec-Kit Plus (constitution, chapter specs, workflow, QA)
+    *   Claude Code for writing and revision
+    *   Docusaurus for book structure and navigation
+    *   GitHub Pages for deployment
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Success Criteria
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+*   All claims verified against reliable sources
+*   Zero plagiarism detected
+*   Writing style remains consistent with the /sp.style-guide
+*   Book compiles without warnings or broken links in Docusaurus
+*   Successful GitHub Pages deployment
+*   Content demonstrates rigor, clarity, and correctness
+*   Target readers (engineers, students, practitioners) can learn and reproduce all examples
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+*   The constitution supersedes all other practices.
+*   Amendments require documentation, approval, and a migration plan.
+*   All PRs/reviews MUST verify compliance.
+*   Complexity MUST be justified.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-06 | **Last Amended**: 2025-12-06

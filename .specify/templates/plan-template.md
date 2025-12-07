@@ -31,7 +31,12 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+*   **Accuracy**: All research and design decisions MUST be based on verified information and primary sources. Any technical claims in the plan MUST be traceable.
+*   **Clarity**: The plan MUST be clear, concise, and understandable by a professional software audience. Technical concepts MUST be explained without jargon where possible.
+*   **Reproducibility**: Any proposed code examples or architectural patterns MUST be testable and valid. The plan should outline how reproducibility will be ensured.
+*   **Rigor**: Design choices MUST demonstrate rigor, considering alternatives, tradeoffs, and authoritative sources.
+*   **Consistency**: The plan MUST adhere to consistent terminology, structure, and tone.
+*   **Documentation Quality**: The plan itself MUST maintain a high standard of documentation quality, clearly outlining the proposed implementation.
 
 ## Project Structure
 
