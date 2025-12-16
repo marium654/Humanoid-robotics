@@ -1,0 +1,169 @@
+# API Contract: RAG Retrieval Validation Service
+
+**Version**: 1.0
+**Date**: 2025-12-16
+**Feature**: RAG Pipeline Spec 2: Retrieval Validation & Pipeline Testing
+
+## Overview
+
+This contract defines the API endpoints for the RAG retrieval validation service. The service provides endpoints to validate retrieval accuracy, performance, and metadata integrity of the RAG pipeline.
+
+## Base URL
+
+`http://localhost:8000` (or as configured)
+
+## Endpoints
+
+### POST /validate/retrieval
+
+Validates retrieval accuracy for a given query against the Qdrant vector store.
+
+#### Request
+
+```json
+{
+  "query_text": "What are the key principles of humanoid robotics?",
+  "top_k": 5,
+  "expected_chunks": ["chunk_001", "chunk_005", "chunk_012"]
+}
+```
+
+#### Response
+
+```json
+{
+  "query_id": "req_12345",
+  "retrieved_chunks": [
+    {
+      "chunk_id": "chunk_001",
+      "text": "The key principles of humanoid robotics include...",
+      "url": "https://example.com/book/chapter1",
+      "chunk_index": 1,
+      "similarity_score": 0.92
+    }
+  ],
+  "retrieval_time_ms": 150,
+  "accuracy_metrics": {
+    "precision_at_k": 0.85,
+    "recall_at_k": 0.90,
+    "top_k_accuracy": 0.95
+  },
+  "is_valid": true,
+  "validation_threshold": 0.95
+}
+```
+
+#### Error Response
+
+```json
+{
+  "error": "retrieval_failed",
+  "message": "Failed to retrieve chunks from Qdrant",
+  "details": "Connection timeout to Qdrant Cloud"
+}
+```
+
+### GET /validate/metrics
+
+Retrieves overall validation metrics for the RAG pipeline.
+
+#### Response
+
+```json
+{
+  "timestamp": "2025-12-16T10:30:00Z",
+  "total_queries_tested": 150,
+  "accuracy_rate": 0.96,
+  "avg_latency_ms": 142,
+  "metadata_integrity_rate": 1.0,
+  "passed_validation": true,
+  "validation_threshold": 0.95
+}
+```
+
+### POST /validate/batch
+
+Validates retrieval for multiple queries in a batch.
+
+#### Request
+
+```json
+{
+  "test_cases": [
+    {
+      "query_text": "What are the key principles of humanoid robotics?",
+      "expected_chunks": ["chunk_001", "chunk_005", "chunk_012"],
+      "top_k": 5
+    }
+  ],
+  "test_category": "accuracy"
+}
+```
+
+#### Response
+
+```json
+{
+  "batch_id": "batch_67890",
+  "total_tests": 1,
+  "passed_tests": 1,
+  "failed_tests": 0,
+  "pass_rate": 1.0,
+  "batch_results": [
+    {
+      "query_id": "req_12345",
+      "is_valid": true,
+      "accuracy": 0.96,
+      "latency_ms": 150
+    }
+  ],
+  "summary_metrics": {
+    "overall_accuracy": 0.96,
+    "avg_latency_ms": 150,
+    "p95_latency_ms": 180
+  }
+}
+```
+
+### GET /validate/status
+
+Returns the status of the validation service.
+
+#### Response
+
+```json
+{
+  "status": "healthy",
+  "timestamp": "2025-12-16T10:30:00Z",
+  "dependencies": {
+    "qdrant": "connected",
+    "cohere_api": "connected"
+  }
+}
+```
+
+## Data Models
+
+### QueryRequest
+- `query_text` (string, required): The text query to validate
+- `top_k` (integer, optional, default: 5): Number of top results to retrieve
+- `expected_chunks` (array of strings, optional): Expected chunk IDs for accuracy validation
+
+### ChunkResult
+- `chunk_id` (string, required): Unique identifier of the retrieved chunk
+- `text` (string, required): The text content of the chunk
+- `url` (string, required): Source URL of the chunk
+- `chunk_index` (integer, required): Position of the chunk in the source document
+- `similarity_score` (number, required): Similarity score between 0 and 1
+
+### AccuracyMetrics
+- `precision_at_k` (number): Precision at K metric
+- `recall_at_k` (number): Recall at K metric
+- `top_k_accuracy` (number): Top-K accuracy rate
+
+## Error Codes
+
+- `retrieval_failed`: Failed to retrieve chunks from Qdrant
+- `invalid_query`: Query text is empty or invalid
+- `connection_error`: Connection to external service failed
+- `validation_threshold_not_met`: Accuracy or performance below required threshold

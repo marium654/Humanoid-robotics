@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  rag-chatbot-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - COHERE_API_KEY=${COHERE_API_KEY}
+      - QDRANT_URL=${QDRANT_URL}
+      - QDRANT_API_KEY=${QDRANT_API_KEY}
+      - SITE_URL=${SITE_URL}
+      - MAX_TOKENS_PER_CHUNK=${MAX_TOKENS_PER_CHUNK:-1500}
+      - CHUNK_OVERLAP=${CHUNK_OVERLAP:-200}
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s

@@ -1,0 +1,54 @@
+{
+  "test_queries": [
+    {
+      "id": "test_001",
+      "text": "What are the key principles of humanoid robotics?",
+      "expected_chunks": ["chunk_001", "chunk_005", "chunk_012"],
+      "category": "introduction"
+    },
+    {
+      "id": "test_002",
+      "text": "Explain the control systems used in humanoid robots",
+      "expected_chunks": ["chunk_023", "chunk_031", "chunk_045"],
+      "category": "control_systems"
+    },
+    {
+      "id": "test_003",
+      "text": "How do humanoid robots maintain balance?",
+      "expected_chunks": ["chunk_067", "chunk_078", "chunk_089"],
+      "category": "balance"
+    },
+    {
+      "id": "test_004",
+      "text": "What sensors are used in humanoid robotics?",
+      "expected_chunks": ["chunk_101", "chunk_112", "chunk_125"],
+      "category": "sensors"
+    },
+    {
+      "id": "test_005",
+      "text": "Describe the applications of humanoid robots",
+      "expected_chunks": ["chunk_134", "chunk_147", "chunk_156"],
+      "category": "applications"
+    }
+  ],
+  "metadata_test_queries": [
+    {
+      "id": "meta_test_001",
+      "text": "Test query with valid metadata",
+      "expected_metadata": {
+        "url_pattern": "https://book.example.com/*",
+        "valid_chunk_indices": [1, 2, 3, 4, 5],
+        "min_text_length": 10
+      }
+    },
+    {
+      "id": "meta_test_002",
+      "text": "Test query with potential metadata issues",
+      "expected_metadata": {
+        "url_pattern": "https://book.example.com/*",
+        "valid_chunk_indices": [1, 2, 3],
+        "min_text_length": 5
+      }
+    }
+  ]
+}

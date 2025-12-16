@@ -1,0 +1,67 @@
+# OpenAPI Contract: RAG Chatbot API
+
+## /api/initialize
+### POST
+Initialize the RAG system by crawling the Docusaurus site, extracting text, chunking, and storing embeddings.
+
+**Request Body**:
+```json
+{
+  "site_url": "https://vercel.com/marium-anwars-projects/humanoid-robotics",
+  "chunk_size": 1500,
+  "overlap_size": 200
+}
+```
+
+**Response**:
+```json
+{
+  "status": "completed",
+  "total_chunks": 125,
+  "collections_created": ["rag_embedding"],
+  "processing_time": "45.2s"
+}
+```
+
+## /api/search
+### POST
+Search for relevant content based on user query.
+
+**Request Body**:
+```json
+{
+  "query": "How to implement RAG system?",
+  "top_k": 5,
+  "min_score": 0.5
+}
+```
+
+**Response**:
+```json
+{
+  "query": "How to implement RAG system?",
+  "results": [
+    {
+      "url": "https://vercel.com/marium-anwars-projects/humanoid-robotics/intro",
+      "content": "RAG (Retrieval Augmented Generation) combines retrieval...",
+      "score": 0.87,
+      "chunk_order": 2
+    }
+  ],
+  "search_time": "0.23s"
+}
+```
+
+## /api/chunk-status
+### GET
+Get status of chunking process and collection information.
+
+**Response**:
+```json
+{
+  "collection_name": "rag_embedding",
+  "total_vectors": 1250,
+  "total_documents": 25,
+  "last_updated": "2025-12-11T10:30:00Z"
+}
+```

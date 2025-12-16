@@ -1,0 +1,205 @@
+# API Contract: RAG Agent Backend API
+**Version**: 1.0
+**Date**: 2025-12-16
+**Feature**: RAG Pipeline Spec 3: Agent Construction & FastAPI Backend
+
+## Overview
+
+This contract defines the API endpoints for the RAG agent backend system. The service provides endpoints for question answering, health monitoring, and optional direct retrieval functionality.
+
+## Base URL
+
+`http://localhost:8000` (or as configured)
+
+## Endpoints
+
+### POST /ask
+
+Process a user question through the RAG agent and return an answer with confidence indicators.
+
+#### Request
+
+```json
+{
+  "question": "What are the key principles of humanoid robotics?",
+  "max_tokens": 500,
+  "temperature": 0.7
+}
+```
+
+#### Response
+
+```json
+{
+  "answer_id": "ans_12345",
+  "answer": "The key principles of humanoid robotics include...",
+  "confidence_score": 0.89,
+  "sources": [
+    {
+      "chunk_id": "chunk_001",
+      "url": "https://example.com/book/chapter1",
+      "similarity_score": 0.92
+    }
+  ],
+  "metadata": {
+    "retrieval_time_ms": 150,
+    "agent_processing_time_ms": 1200,
+    "total_processing_time_ms": 1350,
+    "retrieved_chunks_count": 3,
+    "model_used": "gpt-4-turbo"
+  },
+  "timestamp": "2025-12-16T10:30:00Z"
+}
+```
+
+#### Error Response
+
+```json
+{
+  "error": "processing_failed",
+  "message": "Failed to process the question",
+  "details": "Error details here"
+}
+```
+
+### GET /health
+
+Returns the health status of the RAG agent system and its dependencies.
+
+#### Response
+
+```json
+{
+  "status": "healthy",
+  "timestamp": "2025-12-16T10:30:00Z",
+  "dependencies": {
+    "qdrant": {
+      "status": "connected",
+      "response_time_ms": 15
+    },
+    "openai_api": {
+      "status": "connected",
+      "response_time_ms": 45
+    },
+    "cohere_api": {
+      "status": "connected",
+      "response_time_ms": 25
+    }
+  },
+  "response_time_ms": 50
+}
+```
+
+### POST /retrieve (Optional)
+
+Direct retrieval endpoint to get relevant document chunks from the vector store.
+
+#### Request
+
+```json
+{
+  "query": "What are the key principles of humanoid robotics?",
+  "top_k": 5,
+  "min_similarity_score": 0.5
+}
+```
+
+#### Response
+
+```json
+{
+  "query_id": "qry_67890",
+  "retrieved_chunks": [
+    {
+      "chunk_id": "chunk_001",
+      "text": "The key principles of humanoid robotics include...",
+      "url": "https://example.com/book/chapter1",
+      "chunk_index": 1,
+      "similarity_score": 0.92
+    }
+  ],
+  "retrieval_time_ms": 150,
+  "total_chunks_found": 1,
+  "timestamp": "2025-12-16T10:30:00Z"
+}
+```
+
+### Error Response Format
+
+All error responses follow this format:
+
+```json
+{
+  "error": "error_code",
+  "message": "Human-readable error message",
+  "details": "Additional error details (optional)"
+}
+```
+
+## Data Models
+
+### QuestionRequest
+- `question` (string, required): The user's question text
+- `max_tokens` (integer, optional, default: 500): Maximum number of tokens in the response
+- `temperature` (number, optional, default: 0.7): Sampling temperature for the agent
+
+### AnswerResponse
+- `answer_id` (string, required): Unique identifier for this answer
+- `answer` (string, required): The agent's response to the question
+- `confidence_score` (number, required): Confidence indicator between 0 and 1
+- `sources` (array of Source, required): List of sources used to generate the answer
+- `metadata` (Metadata, required): Additional information about the response
+- `timestamp` (string, required): ISO 8601 timestamp of the response
+
+### Source
+- `chunk_id` (string, required): Unique identifier of the source chunk
+- `url` (string, required): URL of the source document
+- `similarity_score` (number, required): Similarity score between 0 and 1
+
+### Metadata
+- `retrieval_time_ms` (number, required): Time taken for retrieval in milliseconds
+- `agent_processing_time_ms` (number, required): Time taken for agent processing in milliseconds
+- `total_processing_time_ms` (number, required): Total processing time in milliseconds
+- `retrieved_chunks_count` (integer, required): Number of chunks retrieved
+- `model_used` (string, required): Name of the model used for processing
+
+### HealthResponse
+- `status` (string, required): Overall system status (healthy, degraded, unavailable)
+- `timestamp` (string, required): ISO 8601 timestamp of the check
+- `dependencies` (object, required): Status of each dependency
+- `response_time_ms` (number, required): Time taken for the health check
+
+### RetrieveRequest
+- `query` (string, required): The query text to search for
+- `top_k` (integer, optional, default: 5): Number of top results to retrieve
+- `min_similarity_score` (number, optional, default: 0.5): Minimum similarity threshold
+
+### RetrieveResponse
+- `query_id` (string, required): Unique identifier for this query
+- `retrieved_chunks` (array of Chunk, required): Retrieved document chunks
+- `retrieval_time_ms` (number, required): Time taken for retrieval in milliseconds
+- `total_chunks_found` (integer, required): Total number of chunks found
+- `timestamp` (string, required): ISO 8601 timestamp of the response
+
+### Chunk
+- `chunk_id` (string, required): Unique identifier of the chunk
+- `text` (string, required): The text content of the chunk
+- `url` (string, required): Source URL of the chunk
+- `chunk_index` (integer, required): Position of the chunk in the source document
+- `similarity_score` (number, required): Similarity score between 0 and 1
+
+## Error Codes
+
+- `processing_failed`: Failed to process the user question
+- `retrieval_failed`: Failed to retrieve relevant chunks from Qdrant
+- `agent_unavailable`: OpenAI agent service is unavailable
+- `invalid_request`: Request parameters are invalid
+- `connection_error`: Connection to external service failed
+- `timeout_error`: Request timed out
+- `unanswerable_question`: Question cannot be answered with available knowledge
+
+## Performance Requirements
+
+- `/ask` endpoint: Response time < 5 seconds for 95% of requests
+- `/health` endpoint: Response time < 100ms
+- `/retrieve` endpoint: Response time < 500ms for 95% of requests
